@@ -1,7 +1,44 @@
-- task: Docker@2
+# ============================================================
+# Azure DevOps Pipeline - Build and Push Docker Image to Docker Hub
+# ============================================================
+
+# Trigger this pipeline automatically on commits to main branch
+trigger:
+- main
+
+# Use an Ubuntu build agent
+pool:
+  vmImage: 'ubuntu-latest'
+
+# Define all the pipeline steps
+steps:
+# ------------------------------------------------------------
+# Step 1: Checkout source code
+# ------------------------------------------------------------
+- task: Checkout@1
+  displayName: 'Checkout source code'
   inputs:
-    containerRegistry: 'cicd-demo'     # 👈 must match your connection name
-    repository: 'yourdockerusername/yourapp'
+    clean: true
+
+# ------------------------------------------------------------
+# Step 2: Build and push Docker image
+# ------------------------------------------------------------
+- task: Docker@2
+  displayName: 'Build and Push Docker Image to Docker Hub'
+  inputs:
+    containerRegistry: 'cicd-demo'              # 👈 Your Service Connection name in Azure DevOps
+    repository: 'rvpranesh2006/flask-docker-app' # 👈 Replace with your actual Docker Hub repo
     command: 'buildAndPush'
     Dockerfile: '**/Dockerfile'
-    tags: 'latest'
+    tags: |
+      latest
+      $(Build.BuildId)
+
+# ------------------------------------------------------------
+# Step 3: Optional - Print confirmation message
+# ------------------------------------------------------------
+- script: |
+    echo "✅ Docker image successfully built and pushed to Docker Hub!"
+    echo "Repository: rvpranesh2006/flask-docker-app"
+    echo "Tag: latest"
+  displayName: 'Confirmation message'
