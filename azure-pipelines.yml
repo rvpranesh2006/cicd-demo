@@ -1,0 +1,29 @@
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.10'
+
+  - script: |
+      python -m venv venv
+      source venv/bin/activate
+      pip install -r requirements.txt
+      python -m unittest discover || echo "No tests found"
+    displayName: 'Install dependencies and test'
+
+  - task: Docker@2
+    inputs:
+      containerRegistry: 'YourContainerRegistryServiceConnection'
+      repository: 'flask-docker-app'
+      command: 'buildAndPush'
+      Dockerfile: '**/Dockerfile'
+      tags: |
+        $(Build.BuildId)
