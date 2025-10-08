@@ -1,18 +1,7 @@
-trigger:
-- main
-
-pool:
-  vmImage: 'ubuntu-latest'
-
-variables:
-  imageName: 'flask-docker-app'
-
-steps:
 - task: Docker@2
   inputs:
-    containerRegistry: 'myDockerHubConnection'   # <-- Must match the exact name from Service Connections
-    repository: 'flask-docker-app'
+    containerRegistry: 'cicd-demo'     # 👈 must match your connection name
+    repository: 'yourdockerusername/yourapp'
     command: 'buildAndPush'
     Dockerfile: '**/Dockerfile'
-    tags: |
-      latest
+    tags: 'latest'
