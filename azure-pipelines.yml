@@ -1,6 +1,13 @@
 trigger:
 - main
 
+resources:
+  repositories:
+  - repository: self
+    type: github
+    endpoint: github-connection
+    name: rvpranesh2006/cicd-demo
+
 pool:
   name: 'Default'
 
